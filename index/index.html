@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<title>Generador de QR</title>
+<meta charset="utf-8">
+<meta name="Description" content="Generador de QR"> 
+<meta name="google" value="notranslate"> 
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
+<meta name="theme-color" content="#000000"/>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Generador de QR" />
+<meta name="generator" content="VisualNEO Web (25.10.17)" />
+<meta name="date" content="2026-06-18 19:43" />
+<meta name="version" content="1.1" />
+<meta name="copyright" content="Copyright 2026 Rafa" />
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/nzAnimate.min.css">
+<link rel="stylesheet" href="css/neoapp-ui.min.css">
+<link rel="stylesheet" href="css/neojsoneditor.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sceditor@3/minified/themes/default.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/sceditor@3/minified/sceditor.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="neobody" id="ng-app" ng-app="NeoApp" ng-cloak>
+<div ng-controller="NeoApp_CoreCtrl" ng-view ng-cloak id="ng-view" class="app-viewport[NAB._pageEffect]"></div>
+<script type="text/ng-template" id="home">
+<div class="neopage" id="home">
+<div id="ContainerCSS" class="[NAB.ContainerCSS_effect]" ng-style="NAB.ContainerCSS_style" ng-hide="NAB.ContainerCSS_hidden" ng-disabled="NAB.ContainerCSS_disabled">CSS
+<style>
+#ContainerMain,#ContainerMainReview,#ContainerMainDownload{
+   min-height:[NAB.ClientHeight-90]px!important;
+}
+#configurator{
+   max-width:[NAB.ClientWidth]px!important;
+   max-height:[NAB.ClientHeight]px!important;
+   width:420px;
+}
+</style>
+</div>
+<input type="file" name="jsonFile" accept=".json"   id="jsonFile" style="width:0.1px;height:0.1px;opacity:0;overflow:hidden;position:absolute;z-index:-1" onchange="return angular.element($('#FileInputJson')).scope().FileInputJson_change(fileObjToArray(this.files))" /><label for="jsonFile" id="FileInputJson" class="btn label-default"  class="form-control [NAB.FileInputJson_effect]"  ng-style="NAB.FileInputJson_style"  style="position:absolute;"><span style="margin:0;position:absolute;top:50%;left:50%;transform: translate(-50%, -50%);">JSON FileInput</span></label>
+<div id="ContainerHead" class="neo-row neo-row-center [NAB.ContainerHead_effect]" ng-style="NAB.ContainerHead_style" ng-hide="NAB.ContainerHead_hidden" ng-disabled="NAB.ContainerHead_disabled">
+<div id="ContainerHead1" class="neo-row [NAB.ContainerHead1_effect]" ng-style="NAB.ContainerHead1_style" ng-hide="NAB.ContainerHead1_hidden" ng-disabled="NAB.ContainerHead1_disabled">
+<div id="ContainerHead2" class="neo-col-12 [NAB.ContainerHead2_effect]" ng-style="NAB.ContainerHead2_style" ng-hide="NAB.ContainerHead2_hidden" ng-disabled="NAB.ContainerHead2_disabled">
+<div id="ContainerHead3" class="neo-row  neo-row-middle [NAB.ContainerHead3_effect]" ng-style="NAB.ContainerHead3_style" ng-hide="NAB.ContainerHead3_hidden" ng-disabled="NAB.ContainerHead3_disabled">
+<div id="ContainerHead4" class="neo-col-12 [NAB.ContainerHead4_effect]" ng-style="NAB.ContainerHead4_style" ng-hide="NAB.ContainerHead4_hidden" ng-disabled="NAB.ContainerHead4_disabled"><h1 style="margin-bottom:0px;"><b>Generador de QR</b></h1>
+<h3 style="margin-top:5px;"><b>Crea códigos QR facilmente</b></h3>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="ContainerRow1" class="neo-row neo-row-center [NAB.ContainerRow1_effect]" ng-style="NAB.ContainerRow1_style" ng-hide="NAB.ContainerRow1_hidden" ng-disabled="NAB.ContainerRow1_disabled">
+<div id="ContainerQR" class="neo-col-12 [NAB.ContainerQR_effect]" ng-style="NAB.ContainerQR_style" ng-hide="NAB.ContainerQR_hidden" ng-disabled="NAB.ContainerQR_disabled">
+</div>
+</div>
+<div id="cog" class="neo-top-left [NAB.cog_effect]" ng-style="NAB.cog_style" ng-hide="NAB.cog_hidden" ng-disabled="NAB.cog_disabled">
+<svg id="SVGicon2" viewBox="-10 -10 525 525" preserveAspectRatio="xMidYMid meet"  class="sticky [NAB.SVGicon2_effect]" title="Cutomize and download" ng-style="NAB.SVGicon2_style" ng-hide="NAB.SVGicon2_hidden" ng-disabled="NAB.SVGicon2_disabled" ng-click="SVGicon2_click()"><path d="M444.788 291.1l42.616 24.599c4.867 2.809 7.126 8.618 5.459 13.985-11.07 35.642-29.97 67.842-54.689 94.586a12.016 12.016 0 0 1-14.832 2.254l-42.584-24.595a191.577 191.577 0 0 1-60.759 35.13v49.182a12.01 12.01 0 0 1-9.377 11.718c-34.956 7.85-72.499 8.256-109.219.007-5.49-1.233-9.403-6.096-9.403-11.723v-49.184a191.555 191.555 0 0 1-60.759-35.13l-42.584 24.595a12.016 12.016 0 0 1-14.832-2.254c-24.718-26.744-43.619-58.944-54.689-94.586-1.667-5.366.592-11.175 5.459-13.985L67.212 291.1a193.48 193.48 0 0 1 0-70.199l-42.616-24.599c-4.867-2.809-7.126-8.618-5.459-13.985 11.07-35.642 29.97-67.842 54.689-94.586a12.016 12.016 0 0 1 14.832-2.254l42.584 24.595a191.577 191.577 0 0 1 60.759-35.13V25.759a12.01 12.01 0 0 1 9.377-11.718c34.956-7.85 72.499-8.256 109.219-.007 5.49 1.233 9.403 6.096 9.403 11.723v49.184a191.555 191.555 0 0 1 60.759 35.13l42.584-24.595a12.016 12.016 0 0 1 14.832 2.254c24.718 26.744 43.619 58.944 54.689 94.586 1.667 5.366-.592 11.175-5.459 13.985L444.788 220.9a193.485 193.485 0 0 1 0 70.2zM336 256c0-44.112-35.888-80-80-80s-80 35.888-80 80 35.888 80 80 80 80-35.888 80-80z"/></svg>
+</div>
+<div id="ContainerRow2" class="neo-row neo-row-center [NAB.ContainerRow2_effect]" ng-style="NAB.ContainerRow2_style" ng-hide="NAB.ContainerRow2_hidden" ng-disabled="NAB.ContainerRow2_disabled">
+<div id="ContainerCol2a" class="neo-row neo-row-center [NAB.ContainerCol2a_effect]" ng-style="NAB.ContainerCol2a_style" ng-hide="NAB.ContainerCol2a_hidden" ng-disabled="NAB.ContainerCol2a_disabled">
+<button id="PushButton3" type="button"  class="btn btn-success neo-col-3 [NAB.PushButton3_effect]" ng-style="NAB.PushButton3_style" ng-hide="NAB.PushButton3_hidden" ng-disabled="NAB.PushButton3_disabled" ng-click="PushButton3_click()"><span style="font-size:;" class="glyphicon glyphicon-download"></span> PNG</button>
+<button id="PushButton5" type="button"  class="btn btn-warning neo-col-3 [NAB.PushButton5_effect]" ng-style="NAB.PushButton5_style" ng-hide="NAB.PushButton5_hidden" ng-disabled="NAB.PushButton5_disabled" ng-click="PushButton5_click()"><span style="font-size:;" class="glyphicon glyphicon-download"></span> JPG</button>
+</div>
+</div>
+<div id="ContainerFooter" class="neo-row neo-row-center [NAB.ContainerFooter_effect]" ng-style="NAB.ContainerFooter_style" ng-hide="NAB.ContainerFooter_hidden" ng-disabled="NAB.ContainerFooter_disabled">
+<div id="ContainerFooter2" class="neo-row [NAB.ContainerFooter2_effect]" ng-style="NAB.ContainerFooter2_style" ng-hide="NAB.ContainerFooter2_hidden" ng-disabled="NAB.ContainerFooter2_disabled">
+<div id="ContainerFooter3" class="neo-col-12 [NAB.ContainerFooter3_effect]" ng-style="NAB.ContainerFooter3_style" ng-hide="NAB.ContainerFooter3_hidden" ng-disabled="NAB.ContainerFooter3_disabled">
+<div id="ContainerFooter4" class="neo-row  neo-row-middle [NAB.ContainerFooter4_effect]" ng-style="NAB.ContainerFooter4_style" ng-hide="NAB.ContainerFooter4_hidden" ng-disabled="NAB.ContainerFooter4_disabled">
+</div>
+</div>
+</div>
+</div>
+<div id="configurator" class="sticky [NAB.configurator_effect]" ng-style="NAB.configurator_style" ng-hide="NAB.configurator_hidden" ng-disabled="NAB.configurator_disabled">
+<div id="ContainerClose" class="neo-top-right [NAB.ContainerClose_effect]" ng-style="NAB.ContainerClose_style" ng-hide="NAB.ContainerClose_hidden" ng-disabled="NAB.ContainerClose_disabled">
+<button id="PushButtonClose" type="button"  class="btn btn- [NAB.PushButtonClose_effect]" ng-style="NAB.PushButtonClose_style" ng-hide="NAB.PushButtonClose_hidden" ng-disabled="NAB.PushButtonClose_disabled" ng-click="PushButtonClose_click()"><span style="font-size:35px;" class="glyphicon glyphicon-remove"></span></button>
+</div>
+<div id="Paragraph1" class="[NAB.Paragraph1_effect]" ng-style="NAB.Paragraph1_style" ng-hide="NAB.Paragraph1_hidden" ng-disabled="NAB.Paragraph1_disabled">Personaliza tu QR</div>
+<div id="ContainerForm" class="[NAB.ContainerForm_effect]" ng-style="NAB.ContainerForm_style" ng-hide="NAB.ContainerForm_hidden" ng-disabled="NAB.ContainerForm_disabled">
+<div id="ContainerJsonEditorRow" class="neo-row [NAB.ContainerJsonEditorRow_effect]" ng-style="NAB.ContainerJsonEditorRow_style" ng-hide="NAB.ContainerJsonEditorRow_hidden" ng-disabled="NAB.ContainerJsonEditorRow_disabled">
+<div id="ContainerJsonEditorColumn" class="neo-col-12 [NAB.ContainerJsonEditorColumn_effect]" ng-style="NAB.ContainerJsonEditorColumn_style" ng-hide="NAB.ContainerJsonEditorColumn_hidden" ng-disabled="NAB.ContainerJsonEditorColumn_disabled">
+</div>
+</div>
+</div>
+<button id="PushButton01" type="button"  class="btn btn-primary [NAB.PushButton01_effect]" title="Download JSON settings file" ng-style="NAB.PushButton01_style" ng-hide="NAB.PushButton01_hidden" ng-disabled="NAB.PushButton01_disabled" ng-click="PushButton01_click()"><span style="font-size:30px;" class="glyphicon glyphicon-download"></span><br/>Settings</button>
+<button id="PushButton02" type="button"  class="btn btn-success [NAB.PushButton02_effect]" title="Load JSON settings file" ng-style="NAB.PushButton02_style" ng-hide="NAB.PushButton02_hidden" ng-disabled="NAB.PushButton02_disabled" ng-click="PushButton02_click()"><span style="font-size:30px;" class="glyphicon glyphicon-upload"></span><br/>Settings</button>
+</div>
+</div>
+</script>
+<script type="text/ng-template" id="MasterPage">
+<div id="DialogContainer1" class="modal-dialog modal-sm"><div class="modal-content" style="height:100%">
+</div></div>
+</script>
+<script src="js/jquery.min.js"></script>
+<script src="js/neogular.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/neoapp.min.js"></script>
+<script src="js/neoapp-ui.min.js"></script>
+<!--<script src="js/workbox-sw.js"></script>-->
+<script src="js/jsoneditor.min.js"></script>
+<script src="js/qr-code-styling.js"></script>
+<script src="js/main.js"></script>
+<noscript>Sorry, JavaScript is required!</noscript>
+</body>
+</html>
